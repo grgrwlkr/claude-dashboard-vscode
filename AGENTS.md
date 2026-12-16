@@ -1,37 +1,17 @@
-# Claude statusline — shared project guidance
+# Dashnlines for Claude
 
-<!-- shared-instruction-standard:start -->
-## Shared agent instructions
+_Last updated: 2026-12-17 +0300_
 
-`AGENTS.md` is the project instruction source for every agent. `CLAUDE.md`, when
-present, contains only `@AGENTS.md`. Maintain project skills in `.agents/skills/`;
-client folders may contain operational adapters, not separate copies of rules or skills.
-Read applicable nested `AGENTS.md` and the references named by this file. Shared
-references remain authoritative regardless of a `.codex/` directory name. Use the
-current client's real tools; this convention grants no publication, deployment,
-credential access or permission beyond the user's authorized task.
-<!-- shared-instruction-standard:end -->
+## Decide what the user will receive
 
-A VS Code extension reading Claude Code state and usage, with status-bar, terminal,
-workflow-tree and dashboard views. Preserve the Claude product names, paths,
-formats and endpoints; switching it to Codex state is a separate feature.
+Keep the extension's Claude Code names, session formats, paths and endpoints. Switching to Codex data is a separate feature. Identify the affected surfaces and combine the relevant checks below. Preserve live sessions and unrelated edits.
 
-## Context by task
-
-Read only the relevant sections of these references before the affected work:
-
-- Implementation and architecture: `.codex/reference/architecture.md` — shared
-  renderers/state, data ownership, credentials, tick costs, index invalidation,
-  dashboard components, theme/CSP rules and visual verification.
-- Parsing, pricing, models, usage, workflow money or estimates:
-  `.codex/reference/data-contracts.md` — exact accounting and compatibility rules.
-- Packaging, installing, dependencies, changelog/README or authorized release:
-  `.codex/reference/delivery.md` — commands, same-version delivery, version/channel
-  rules and documentation style. It includes dated reasons; they grant no new
-  destructive or Git permissions.
-- Before changing what a displayed number means, read its definition and data
-  source in `README.md`. Before editing README or CHANGELOG, read
-  `.agents/skills/writing-docs/SKILL.md`; release work uses the `release` skill.
+| Task | Source and completion evidence |
+|---|---|
+| Diagnose or change parsing, models, prices, usage, workflow costs or estimates | Read [data contracts](.codex/reference/data-contracts.md) and the actual reader. Before changing a displayed number’s meaning, verify its definition and source in `README.md`. Check both `RATES` and `windowFor` for new models. Keep diagnosis read-only. Distinguish missing data from zero. |
+| Change product behavior | Follow [.codex/reference/architecture.md](.codex/reference/architecture.md) for ownership, shared fields, tick costs, theme/CSP and UI checks. Test the affected modules and neighboring behavior. For UI, examine actual interaction, overflow and the specified widths, themes and known-bad controls. |
+| Change user-facing docs | Read the [delivery guide](.codex/reference/delivery.md) and [writing-docs](.agents/skills/writing-docs/SKILL.md), then verify the saved listing, changelog, settings and links. |
+| Change dependencies, package, install or release | Follow [delivery](.codex/reference/delivery.md). Finished product code requires same-version packaging and installation. Instructions alone need no VSIX or reload. Release or upload requires the named action and the [release skill](.agents/skills/release/SKILL.md). |
 
 ## Invariants
 
@@ -53,10 +33,12 @@ Read only the relevant sections of these references before the affected work:
 
 ## Delivery
 
-Finished product code changes are packaged and installed over the existing version;
-read the delivery reference before doing so. Instructions-only changes need no VSIX
-rebuild or installation. Leave the version unchanged outside an authorized release.
-Never reload a live editor window: tell the user when a reload is needed.
-Publishing, commits and other Git operations require explicit authorization.
+Diagnose any failed check, correct the changed source and repeat the relevant test. Verify the actual files or requested store version. Preserve the version outside an authorized release. Never reload an editor window yourself. Explain a needed reload to the user. Publication and Git operations require applicable explicit authorization.
 
-Project skills live in `.agents/skills/`. Their metadata does not authorize release or installation. Historical local notes provide dated evidence, not current state or renewed permission.
+The repository skills can appear as `dashnlines:writing-docs` and `dashnlines:release`. If unavailable, read the linked sources. `skills/dashboard` is a shipped Claude plugin feature with its own session and local-output contract. Keep it separate from repository instructions. Historical notes grant no permissions.
+
+<!-- shared-instruction-standard:start -->
+## Shared agent instructions
+
+`AGENTS.md` and its nested guides own project rules. `CLAUDE.md` only imports `@AGENTS.md`. Keep project skills in `.agents/skills/` and client adapters free of duplicate rules. Read the relevant shared references, including those under `.codex/`. Use actual client capabilities. A guide grants no additional authority.
+<!-- shared-instruction-standard:end -->
