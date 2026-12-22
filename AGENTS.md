@@ -1,6 +1,6 @@
 # Dashnlines for Claude
 
-_Last updated: 2026-12-17 +0300_
+_Last updated: 2026-12-22 +0300_
 
 ## Decide what the user will receive
 
@@ -30,6 +30,8 @@ Keep the extension's Claude Code names, session formats, paths and endpoints. Sw
   architecture reference for required widths, themes and known-bad probe checks.
 - Plain CommonJS; no build/lint/npm-script layer. Run affected `node --test` checks
   and `node --test test/*.test.js` when appropriate. Keep reason-explaining comments.
+
+When testing usage recovery, distinguish temporary transport failure from denied access. Use synthetic responses to check both. Preserve the existing backoff for transient failures. On denial, report the unavailable metric and never switch accounts or read alternate credentials to obtain it. Keep unrelated local indicators working.
 
 ## Delivery
 
