@@ -5,6 +5,10 @@
 <h1 align="center">Dashnlines for Claude</h1>
 
 <p align="center">
+  <strong>Development is on hold</strong> because my Claude account was banned.
+</p>
+
+<p align="center">
   <b>Two things in one extension.</b><br/>
   A <b>dashboard</b> over every Claude Code transcript on the machine — spend, agents, workflows, limits, friction —<br/>
   and a <b>status bar</b> you write yourself, for the four numbers you want in front of you all day.
