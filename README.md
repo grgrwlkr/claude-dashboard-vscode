@@ -1,12 +1,13 @@
+> [!CAUTION]
+> **PROJECT FROZEN**
+>
+> Development is on hold because my Claude account was banned.
+
 <p align="center">
   <img src="media/icon.png" width="96" alt="Dashnlines for Claude" />
 </p>
 
 <h1 align="center">Dashnlines for Claude</h1>
-
-<p align="center">
-  <strong>Development is on hold</strong> because my Claude account was banned.
-</p>
 
 <p align="center">
   <b>Two things in one extension.</b><br/>
